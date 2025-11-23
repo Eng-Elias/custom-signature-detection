@@ -16,6 +16,9 @@ from metrics_storage import MetricsStorage
 
 def download_model():
     """Download the model using Hugging Face Hub"""
+    if os.path.exists(MODEL_PATH):
+        return MODEL_PATH
+
     # Ensure model directory exists
     os.makedirs(MODEL_DIR, exist_ok=True)
 
